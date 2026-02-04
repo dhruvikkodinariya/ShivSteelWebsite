@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiv Steel & Iron Fabrication</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+ <style>
+    html { scroll-behavior: smooth; }
+    
+    /* THE IMPROVED BACKGROUND LOADER */
+    .home-hero-bg {
+        background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), 
+                    url('background.jpg'), 
+                    url('background.jpeg'), 
+                    url('background.png'); /* It will try all three! */
+        background-attachment: fixed; 
+        background-size: cover; 
+        background-position: center;
+        height: 100vh;
+        background-color: #0f172a; /* Dark blue backup if no image found */
+    }
+
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.98); overflow-y: auto; }
+    .category-card { transition: all 0.4s ease; border: 2px solid rgba(255,255,255,0.1); cursor: pointer; border-radius: 20px; overflow: hidden; position: relative; height: 350px; }
+    .category-card:hover { transform: translateY(-10px); border-color: #ea580c; }
+    .logo-img { filter: drop-shadow(0 0 5px rgba(234, 88, 12, 0.8)); width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+    <nav class="bg-slate-900/90 backdrop-blur-md text-white p-4 fixed w-full top-0 z-50 border-b-2 border-orange-600">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="logo.png" onerror="this.src='logo.jpg'" alt="Shiv Logo" class="logo-img">
+                <div>
+                    <h1 class="text-2xl font-black tracking-tighter uppercase leading-none italic">SHIV <span class="text-orange-500">STEEL</span></h1>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold leading-none mt-1">Iron Fabrication</p>
+                </div>
+            </div>
+            <div class="hidden md:flex space-x-8 font-bold text-xs uppercase tracking-widest">
+                <a href="#home" class="hover:text-orange-500 transition">Home</a>
+                <a href="#gallery" class="hover:text-orange-500 transition">Our Work</a>
+                <a href="#contact" class="bg-orange-600 px-6 py-2 rounded-full text-white hover:bg-orange-700 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="home-hero-bg flex flex-col items-center justify-center text-center text-white px-6">
+        <h2 class="text-6xl md:text-8xl font-black uppercase tracking-tighter mb-4 leading-tight">Shiv Steel & <br><span class="text-orange-500">Iron Fabrication</span></h2>
+        <div class="w-40 h-2 bg-orange-600 mb-8 rounded-full"></div>
+        <p class="text-xl md:text-3xl max-w-4xl font-light text-gray-300 italic">"Building your dreams with the strength of steel."</p>
+        <a href="#gallery" class="mt-12 px-12 py-4 bg-orange-600 text-white font-bold rounded-full uppercase tracking-widest hover:scale-105 transition">View Gallery</a>
+    </header>
+
+    <section id="gallery" class="py-24 container mx-auto px-4 bg-white text-center">
+        <h3 class="text-5xl font-black uppercase mb-16 italic tracking-tighter">Our <span class="text-orange-600">Expertise</span></h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 text-left">
+            <div onclick="openGallery('ss-gate', 'S.S. Gates Portfolio')" class="category-card shadow-2xl bg-slate-800">
+                <img src="ss-gate1.jpg" onerror="this.src='ss-gate1.jpeg'" class="w-full h-full object-cover opacity-60">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 p-8 flex flex-col justify-end text-white">
+                    <h4 class="text-2xl font-black uppercase italic">S.S. Gates</h4>
+                </div>
+            </div>
+
+            <div onclick="openGallery('ss-railing', 'S.S. Railing Portfolio')" class="category-card shadow-2xl bg-slate-800">
+                <img src="ss-railing1.jpg" onerror="this.src='ss-railing1.jpeg'" class="w-full h-full object-cover opacity-60">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 p-8 flex flex-col justify-end text-white">
+                    <h4 class="text-2xl font-black uppercase italic">S.S. Railing</h4>
+                </div>
+            </div>
+
+            <div onclick="openGallery('factory-shade', 'Factory Shades Portfolio')" class="category-card shadow-2xl bg-slate-800">
+                <img src="factory-shade1.jpg" onerror="this.src='factory-shade1.jpeg'" class="w-full h-full object-cover opacity-60">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 p-8 flex flex-col justify-end text-white">
+                    <h4 class="text-2xl font-black uppercase italic">Factory Shade</h4>
+                </div>
+            </div>
+
+            <div onclick="openGallery('gazebo', 'Farm House Gazebo Portfolio')" class="category-card shadow-2xl bg-slate-800">
+                <img src="gazebo1.jpg" onerror="this.src='gazebo1.jpeg'" class="w-full h-full object-cover opacity-60">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 p-8 flex flex-col justify-end text-white">
+                    <h4 class="text-2xl font-black uppercase italic">Farm Gazebo</h4>
+                </div>
+            </div>
+
+            <div onclick="openGallery('ss-grill', 'S.S. Grills Portfolio')" class="category-card shadow-2xl bg-slate-800">
+                <img src="ss-grill1.jpg" onerror="this.src='ss-grill1.jpeg'" class="w-full h-full object-cover opacity-60">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 p-8 flex flex-col justify-end text-white">
+                    <h4 class="text-2xl font-black uppercase italic">S.S. Grill</h4>
+                </div>
+            </div>
+
+            <div onclick="openGallery('iron-gate', 'Iron Gates Portfolio')" class="category-card shadow-2xl bg-slate-800">
+                <img src="iron-gate1.jpg" onerror="this.src='iron-gate1.jpeg'" class="w-full h-full object-cover opacity-60">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 p-8 flex flex-col justify-end text-white">
+                    <h4 class="text-2xl font-black uppercase italic">Iron Gate</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="bg-slate-900 py-24 text-white">
+        <div class="container mx-auto px-4 max-w-5xl text-center">
+            <h3 class="text-5xl font-black uppercase mb-16 italic tracking-tighter">Contact the <span class="text-orange-600">Owners</span></h3>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-slate-800 p-12 rounded-3xl border-b-8 border-orange-600 shadow-xl">
+                    <h4 class="text-3xl font-bold">Pareshbhai Rola</h4>
+                    <p class="text-orange-500 font-black tracking-widest mt-2 uppercase text-sm">Main Owner</p>
+                    <a href="tel:9408318994" class="text-3xl font-black block mt-6 text-orange-500 tracking-tighter">94083 18994</a>
+                </div>
+                <div class="bg-slate-800 p-12 rounded-3xl border-b-8 border-orange-600 shadow-xl">
+                    <h4 class="text-3xl font-bold">Alpeshbhai Vekariya</h4>
+                    <p class="text-orange-500 font-black tracking-widest mt-2 uppercase text-sm">Managing Owner</p>
+                    <a href="tel:9662641930" class="text-3xl font-black block mt-6 text-orange-500 tracking-tighter">96626 41930</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="galleryModal" class="modal">
+        <div class="sticky top-0 bg-black/95 p-8 flex justify-between items-center border-b border-orange-600">
+            <h2 id="modalTitle" class="text-white text-3xl font-black uppercase italic tracking-tighter"></h2>
+            <span onclick="closeModal()" class="text-white text-6xl font-light cursor-pointer leading-none">&times;</span>
+        </div>
+        <div class="container mx-auto py-16 px-4">
+            <div id="modalContent" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </div>
+
+    <script>
+        function openGallery(type, titleText) {
+            const modal = document.getElementById('galleryModal');
+            const content = document.getElementById('modalContent');
+            const title = document.getElementById('modalTitle');
+            title.innerText = titleText;
+            content.innerHTML = '';
+            
+            for(let i=1; i<=10; i++) {
+                content.innerHTML += `
+                    <div class="rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-black">
+                        <img src="${type}${i}.jpg" 
+                             class="w-full h-80 object-cover hover:scale-105 transition duration-500" 
+                             onerror="this.onerror=null; this.src='${type}${i}.jpeg';">
+                    </div>`;
+            }
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('galleryModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+
+    <footer class="bg-black text-gray-600 py-10 text-center border-t border-slate-800">
+        <p class="text-white font-black uppercase text-xl mb-2 italic">Shiv Steel & Iron Fabrication</p>
+        <p class="text-sm uppercase tracking-widest">&copy; 2026. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
